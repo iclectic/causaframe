@@ -1,0 +1,20 @@
+title: Checkout split and join
+kicker: Checkout
+summary: A checkout request reaches an API, splits into inventory and payment, and joins at the ledger.
+metaphor: Left to right is handling order. It is not a map of servers, and a slow payment is not the cause of the inventory check.
+pattern: pipeline
+
+entity client "Client" kind=actor
+entity edge "Edge" kind=component
+entity api "API" kind=component
+entity inventory "Inventory" kind=component
+entity payments "Payments" kind=component
+entity ledger "Ledger" kind=component
+
+flow client -> edge -> api
+parallel api -> inventory
+parallel api -> payments
+join inventory, payments -> ledger
+
+assumption: Inventory and payment may proceed in the same interval. The ledger waits for both.
+source: teaching-note | Authored for CausaFrame. Not a trace from a production system.

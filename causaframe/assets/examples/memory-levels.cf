@@ -1,0 +1,11 @@
+title: Memory levels
+kicker: Notes
+summary: A short note that only names the stack. It is not the simulated cache film.
+metaphor: Lower levels in the list are drawn lower in the frame. That is a reading order, not a die photo.
+pattern: layered-hierarchy
+
+entity core "Processor" kind=component level=0
+entity l1 "L1 cache" kind=component level=1
+entity l2 "L2 cache" kind=component level=2
+entity l3 "L3 cache" kind=component level=3
+entity dram "Main memory" kind=component level=4

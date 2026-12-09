@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://causaframe.dev/schema/causaframe-1.0.0.schema.json",
+  "title": "CausaFrame scene 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "version",
+    "id",
+    "title",
+    "kicker",
+    "summary",
+    "disclaimer",
+    "pattern",
+    "metaphor",
+    "environment",
+    "model",
+    "duration",
+    "fps",
+    "sources",
+    "entities",
+    "relations",
+    "events",
+    "nodes",
+    "grids",
+    "paths",
+    "packets",
+    "beats",
+    "motions",
+    "camera",
+    "readings",
+    "parameters",
+    "issues"
+  ],
+  "properties": {
+    "format": { "const": "causaframe" },
+    "version": { "const": "1.0.0" },
+    "id": { "type": "string", "minLength": 1 },
+    "title": { "type": "string" },
+    "kicker": { "type": "string" },
+    "summary": { "type": "string" },
+    "disclaimer": { "type": "string" },
+    "pattern": {
+      "enum": [
+        "layered-hierarchy",
+        "pipeline",
+        "spatial-network",
+        "directed-flow",
+        "exploded-assembly",
+        "branching",
+        "nested-systems",
+        "spatial-chart",
+        "cross-section"
+      ]
+    },
+    "metaphor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["active", "statement"],
+      "properties": {
+        "active": { "type": "boolean" },
+        "statement": { "type": "string", "minLength": 1 }
+      }
+    },
+    "environment": { "enum": ["stack", "floor"] },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "assumptions"],
+      "properties": {
+        "id": { "type": "string" },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "text", "evidence"],
+            "properties": {
+              "id": { "type": "string" },
+              "text": { "type": "string" },
+              "evidence": { "enum": ["stated", "derived", "metaphor", "assumption", "uncertain"] }
+            }
+          }
+        }
+      }
+    },
+    "duration": { "type": "number", "exclusiveMinimum": 0, "maximum": 180 },
+    "fps": { "type": "integer", "minimum": 1, "maximum": 60 },
+    "sources": { "type": "array" },
+    "entities": { "type": "array", "maxItems": 200 },
+    "relations": { "type": "array" },
+    "events": { "type": "array" },
+    "nodes": { "type": "array", "maxItems": 200 },
+    "grids": { "type": "array" },
+    "paths": { "type": "array" },
+    "packets": { "type": "array" },
+    "beats": { "type": "array" },
+    "motions": { "type": "array", "maxItems": 500 },
+    "camera": { "type": "object" },
+    "readings": { "type": "array" },
+    "parameters": { "type": "array" },
+    "issues": { "type": "array" }
+  }
+}

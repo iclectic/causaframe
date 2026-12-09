@@ -1,0 +1,36 @@
+{
+  "name": "causaframe-skill",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p 4177",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1 -p 4177",
+    "lint": "eslint",
+    "test": "vitest run",
+    "cf": "tsx causaframe/scripts/cli.ts",
+    "render:film": "node causaframe/scripts/render-film.mjs"
+  },
+  "dependencies": {
+    "mp4-muxer": "^5.2.2",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.170.0",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "puppeteer-core": "^26.1.0",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}
