@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { mkdir, rm } from "node:fs/promises";
+import { mkdir, readdir, rm } from "node:fs/promises";
 import { dirname } from "node:path";
 import puppeteer from "puppeteer-core";
 
@@ -8,7 +8,20 @@ for (let i = 2; i < process.argv.length; i += 2) args.set(process.argv[i], proce
 const url = args.get("--url") ?? "http://127.0.0.1:4177/?capture=1&film=cache&resident=l3";
 const out = args.get("--out") ?? "films/processor-memory-journey.mp4";
 const fps = Number(args.get("--fps") ?? 30);
-const dir = args.get("--frames") ?? "/tmp/causaframe-frames";
+const givenDir = args.get("--frames");
+const dir = givenDir ?? "/tmp/causaframe-frames";
+
+// Only the default folder is ours to clear. A folder the user names may hold their own files.
+if (givenDir !== undefined) {
+  const existing = await readdir(givenDir).catch((error) => {
+    if (error.code === "ENOENT") return [];
+    throw error;
+  });
+  if (existing.length > 0) {
+    console.error(`--frames ${givenDir} is not empty. Choose a new or empty folder. Nothing was changed.`);
+    process.exit(1);
+  }
+}
 
 const browser = await puppeteer.launch({
   executablePath: process.env.CHROME ?? "/usr/bin/google-chrome",
@@ -29,7 +42,7 @@ await page.goto(url, { waitUntil: "networkidle0", timeout: 120000 });
 await page.waitForFunction(() => window.__cf && window.__cf.ready, { timeout: 30000 });
 const duration = await page.evaluate(() => window.__cf.duration);
 const frames = Math.round(duration * fps);
-await rm(dir, { recursive: true, force: true });
+if (givenDir === undefined) await rm(dir, { recursive: true, force: true });
 await mkdir(dir, { recursive: true });
 
 for (let index = 0; index < frames; index += 1) {
